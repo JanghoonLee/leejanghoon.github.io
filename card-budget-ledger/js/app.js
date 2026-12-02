@@ -12,8 +12,8 @@ import {
   parseCardText,
   classifyMerchant,
   SAMPLES,
-} from './parser.js?v=4';
-import * as store from './store.js?v=4';
+} from './parser.js?v=5';
+import * as store from './store.js?v=5';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1019,7 +1019,7 @@ async function boot() {
   goTab(['home', 'tx', 'add', 'settings'].includes(tab) ? tab : 'home');
 
   // 아이폰 Safari에서 홈 화면에 담기 전에 한 번만 안내
-  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
   const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
   let hintClosed = false;
   try {
@@ -1031,7 +1031,7 @@ async function boot() {
   renderAll();
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=5').catch(() => {});
   }
 
   // 디버그·검증용 훅 (앱 동작에는 영향 없음)
