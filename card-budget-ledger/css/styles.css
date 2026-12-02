@@ -490,11 +490,33 @@ code {
   color: var(--red);
 }
 
+.cat-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0 32px;
+}
+
+.cat-left {
+  font-size: 11px;
+  color: var(--sub);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat.warn .cat-left {
+  color: var(--amber);
+}
+
+.cat.over .cat-left {
+  color: var(--red);
+}
+
 .cat-bar {
+  flex: 1;
   height: 5px;
   border-radius: 999px;
   background: var(--bg);
-  margin: 8px 0 0 32px;
   overflow: hidden;
 }
 

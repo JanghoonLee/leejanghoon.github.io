@@ -314,7 +314,10 @@ function renderHome() {
           <span class="cat-num"><b>${num(s)}</b><span> / ${num(b)}</span></span>
           <span class="cat-pct">${b > 0 ? Math.round(p) : s > 0 ? '초과' : 0}${b > 0 ? '%' : ''}</span>
         </div>
-        <div class="cat-bar"><i style="width:${Math.min(100, Math.max(0, p))}%;"></i></div>
+        <div class="cat-foot">
+          <div class="cat-bar"><i style="width:${Math.min(100, Math.max(0, p))}%;"></i></div>
+          <span class="cat-left">${b - s >= 0 ? `잔여 ${num(b - s)}` : `${num(s - b)} 초과`}</span>
+        </div>
       </li>`;
     })
     .join('');
