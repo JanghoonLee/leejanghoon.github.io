@@ -12,8 +12,8 @@ import {
   parseCardText,
   classifyMerchant,
   SAMPLES,
-} from './parser.js?v=5';
-import * as store from './store.js?v=5';
+} from './parser.js?v=6';
+import * as store from './store.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1031,7 +1031,7 @@ async function boot() {
   renderAll();
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=5').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=6').catch(() => {});
   }
 
   // 디버그·검증용 훅 (앱 동작에는 영향 없음)

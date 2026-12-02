@@ -1260,6 +1260,10 @@ html[data-theme="dark"] .toast {
 }
 
 /* 설치 안내 */
+.installhint[hidden] {
+  display: none;
+}
+
 .installhint {
   display: flex;
   align-items: center;
