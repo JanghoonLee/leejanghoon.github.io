@@ -306,7 +306,7 @@ declare
   txt text := btrim(coalesce(raw_text, ''));
   amt integer;
   mrc text;
-  row public.transactions;
+  rec public.transactions;
 begin
   if not public.app_token_ok() then
     raise exception '앱 토큰이 필요합니다 (x-app-token 헤더).' using errcode = '28000';
@@ -342,9 +342,9 @@ begin
     end,
     'shortcut'
   )
-  returning * into row;
+  returning * into rec;
 
-  return jsonb_build_object('ok', true, 'duplicate', false, 'transaction', to_jsonb(row));
+  return jsonb_build_object('ok', true, 'duplicate', false, 'transaction', to_jsonb(rec));
 end;
 $$;
 
