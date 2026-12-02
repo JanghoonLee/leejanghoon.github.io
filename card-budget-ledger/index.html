@@ -17,7 +17,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="가계부" />
     <meta name="format-detection" content="telephone=no" />
-    <link rel="stylesheet" href="css/styles.css?v=6" />
+    <link rel="stylesheet" href="css/styles.css?v=7" />
   </head>
   <body>
     <div class="app">
@@ -194,10 +194,15 @@
             <div class="card-head"><h2>아이폰 단축어 연결</h2></div>
             <p class="hint" id="shortcutHint"></p>
             <ol class="steps">
-              <li>단축어 앱 → <b>자동화</b> → <b>+</b> → <b>앱</b>에서 토스뱅크·현대카드·우리WON카드를 고르고 “알림을 받을 때”를 선택합니다. (문자로 받는 카드는 <b>메시지</b> 트리거)</li>
+              <li>단축어 앱 → <b>자동화</b> → <b>+</b>.
+                <br />· <b>iOS 27 이상</b>: <b>알림</b> 트리거 → 감시할 앱(토스뱅크·현대카드·우리WON카드) 선택. 필터에 <b>승인</b> 또는 <b>결제</b>를 넣으면 결제 알림만 걸립니다.
+                <br />· <b>iOS 17~26</b>: 앱 알림은 트리거로 쓸 수 없습니다. <b>메시지</b> 트리거에 카드사 문자 발신번호를 넣으세요.
+              </li>
               <li>동작 추가 → <b>URL 내용 가져오기</b> → 아래 URL, 방법은 <b>POST</b>.</li>
-              <li>헤더에 아래 JSON 값을 그대로 넣고(단축어는 “헤더 추가”를 반복), 요청 본문은 <b>JSON</b>으로 <code>raw_text</code>에 알림 내용을 넣습니다.</li>
-              <li>“자동화 실행”에서 <b>실행 전 확인</b>을 끕니다. 이제 결제 알림이 올 때마다 내역이 자동으로 쌓입니다.</li>
+              <li>헤더에 아래 JSON 값을 그대로 넣습니다(단축어는 “헤더 추가”를 반복). 요청 본문은 <b>JSON</b>으로
+                <code>raw_text</code>에 알림 본문을 넣으세요. 알림 트리거면 변수 막대에서 <b>알림 → 본문</b>,
+                메시지 트리거면 <b>메시지 → 콘텐츠</b>를 고르면 됩니다. “단축어 입력”은 비어 있어 쓰면 안 됩니다.</li>
+              <li>자동화에서 <b>실행 전 확인</b>을 끄고 <b>잠금 상태 실행 허용</b>을 켭니다. 이제 결제 알림이 올 때마다 내역이 쌓입니다.</li>
             </ol>
             <p class="endpoint" id="sidStep"></p>
             <pre class="copybox" id="endpointText">https://PROJECT.supabase.co/rest/v1/rpc/ingest_card_alert</pre>
@@ -252,6 +257,6 @@
     </div>
     <div class="toast" id="toast" hidden></div>
 
-    <script type="module" src="js/app.js?v=6"></script>
+    <script type="module" src="js/app.js?v=7"></script>
   </body>
 </html>
