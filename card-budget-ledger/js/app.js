@@ -902,6 +902,14 @@ const actions = {
       2
     );
   },
+  'hide-hint': () => {
+    try {
+      localStorage.setItem('cbl.hint.v1', 'closed');
+    } catch {
+      /* 무시 */
+    }
+    $('#installHint').hidden = true;
+  },
   reset: async () => {
     if (!window.confirm('12월 초기 데이터(내역 3건)로 되돌릴까요? 직접 추가한 내역은 지워집니다.')) return;
     try {
@@ -1006,6 +1014,17 @@ async function boot() {
 
   const tab = location.hash.replace('#', '');
   goTab(['home', 'tx', 'add', 'settings'].includes(tab) ? tab : 'home');
+
+  // 아이폰 Safari에서 홈 화면에 담기 전에 한 번만 안내
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  let hintClosed = false;
+  try {
+    hintClosed = localStorage.getItem('cbl.hint.v1') === 'closed';
+  } catch {
+    /* 무시 */
+  }
+  if (isIOS && !standalone && !hintClosed) $('#installHint').hidden = false;
   renderAll();
 
   if ('serviceWorker' in navigator) {
