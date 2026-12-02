@@ -7,7 +7,7 @@
  *   - 처음 연결할 때 앱이 토큰을 만들어 claim_app_token RPC로 등록한다.
  */
 
-import { DEFAULT_BUDGET, CATEGORIES, FIXED_ITEMS, catName } from './parser.js';
+import { DEFAULT_BUDGET, CATEGORIES, FIXED_ITEMS, CARDS, catName } from './parser.js';
 
 const LS = {
   settings: 'cbl.settings.v1',
@@ -553,7 +553,7 @@ export function toCsv(txs) {
     lines.push(
       [
         when,
-        t.card,
+        CARDS[t.card]?.name || '기타 카드',
         t.merchant,
         catName(t.category),
         t.amount,
