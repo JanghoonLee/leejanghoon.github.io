@@ -7,7 +7,7 @@
  *   - 처음 연결할 때 앱이 토큰을 만들어 claim_app_token RPC로 등록한다.
  */
 
-import { DEFAULT_BUDGET, CATEGORIES, FIXED_ITEMS, CARDS, catName } from './parser.js?v=7';
+import { DEFAULT_BUDGET, CATEGORIES, FIXED_ITEMS, CARDS, catName } from './parser.js?v=8';
 
 const LS = {
   settings: 'cbl.settings.v1',
@@ -278,13 +278,16 @@ export async function testConnection({ url, key, token }) {
 
     await sb('transactions?select=id&limit=1');
 
-    if (!state.settings.token) {
-      const fresh = randomToken();
-      const claimed = await sb('rpc/claim_app_token', { method: 'POST', body: { p_token: fresh } });
-      if (claimed === true) state.settings.token = fresh;
-      else if (claimed === false) {
-        throw new Error('이미 앱 토큰이 등록돼 있습니다. 기존 토큰을 입력하세요.');
-      }
+    // 토큰은 항상 claim으로 확인한다.
+    //  - 처음 연결: 새 토큰을 만들어 등록
+    //  - 같은 프로젝트 재연결: 기존 토큰이 그대로 통과
+    //  - 다른 프로젝트에 남은 토큰: claim이 false → 아래 쓰기 점검에서 안내
+    const wanted = state.settings.token || randomToken();
+    const claimed = await sb('rpc/claim_app_token', { method: 'POST', body: { p_token: wanted } });
+    if (claimed === true) {
+      state.settings.token = wanted;
+    } else if (!state.settings.token) {
+      throw new Error('이미 앱 토큰이 등록돼 있습니다. 기존 토큰을 입력하거나 Supabase에서 delete from app_secrets; 를 실행하세요.');
     }
 
     const probe = {
@@ -303,7 +306,12 @@ export async function testConnection({ url, key, token }) {
       const inserted = await sb('transactions', { method: 'POST', body: probe, prefer: 'return=representation' });
       probeId = Array.isArray(inserted) && inserted[0] ? inserted[0].id : null;
     } catch (e) {
-      throw new Error(friendlyError(e));
+      const msg = friendlyError(e);
+      throw new Error(
+        /앱 토큰이 맞지 않거나/.test(msg) && state.settings.token
+          ? '앱 토큰이 맞지 않습니다. 다른 프로젝트에 연결한다면 앱 토큰 칸을 비우고 다시 시도하세요.'
+          : msg
+      );
     } finally {
       if (probeId) {
         try {
@@ -349,7 +357,8 @@ export async function connect({ url, key, token }) {
 export function disconnect() {
   state.mode = 'local';
   state.syncError = '';
-  state.settings = { ...state.settings, url: '', key: '', token: '' };
+  // 토큰은 남겨 둔다(같은 프로젝트에 다시 연결할 때 그대로 쓰인다)
+  state.settings = { ...state.settings, url: '', key: '' };
   writeJSON(LS.settings, state.settings);
   emit();
 }
