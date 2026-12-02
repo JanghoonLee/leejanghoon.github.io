@@ -1,12 +1,12 @@
 /* 카드 가계부 서비스 워커 — 앱 껍데기를 캐시해 오프라인에서도 열린다. */
-const VERSION = 'cbl-v1';
+const VERSION = 'cbl-v4';
 const ASSETS = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/app.js',
-  './js/parser.js',
-  './js/store.js',
+  './css/styles.css?v=4',
+  './js/app.js?v=4',
+  './js/parser.js?v=4',
+  './js/store.js?v=4',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
